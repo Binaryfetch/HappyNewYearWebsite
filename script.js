@@ -4,113 +4,189 @@
 
 const starsContainer = document.getElementById("stars");
 
-for (let i = 0; i < 120; i++) {
+if (starsContainer) {
+    for (let i = 0; i < 120; i++) {
+        const star = document.createElement("div");
 
-    const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
 
-    star.className = "star";
+        const size = Math.random() * 3 + 1;
 
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.animationDelay = Math.random() * 4 + "s";
 
-    const size = Math.random() * 3 + 1;
-
-    star.style.width = size + "px";
-    star.style.height = size + "px";
-
-    star.style.animationDelay = Math.random() * 4 + "s";
-
-    starsContainer.appendChild(star);
+        starsContainer.appendChild(star);
+    }
 }
 
 
 // =================================
-// NEW YEAR COUNTDOWN
+// NEW YEAR COUNTDOWN - IST
 // =================================
 
-// 1 January 2027, 12:00 AM Indian time
+const newYearDate = new Date("2027-01-01T00:00:00+05:30").getTime();
 
-const newYearDate = new Date("2026-01-01T00:00:00+05:30").getTime();
+let unlocked = false;
+let surpriseStarted = false;
+
+const openButton = document.getElementById("openSurpriseBtn");
 
 function updateCountdown() {
 
-    const now = Date.now();
+    const remaining = newYearDate - Date.now();
 
-    const distance = newYearDate - now;
+    // Countdown finished
+    if (remaining <= 0) {
+        unlockWebsite();
+        return;
+    }
+
+    const days = Math.floor(
+        remaining / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (remaining / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (remaining / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (remaining / 1000) % 60
+    );
 
     const daysElement = document.getElementById("days");
     const hoursElement = document.getElementById("hours");
     const minutesElement = document.getElementById("minutes");
     const secondsElement = document.getElementById("seconds");
-    const noteElement = document.getElementById("countdownNote");
 
-    // Countdown finished:
-    // Keep the countdown visible with zero values.
-
-    if (distance <= 0) {
-
-        daysElement.textContent = "00";
-        hoursElement.textContent = "00";
-        minutesElement.textContent = "00";
-        secondsElement.textContent = "00";
-
-        noteElement.textContent = "A new chapter has begun. Happy New Year 2027! ❤️";
-
-        return;
+    if (daysElement) {
+        daysElement.textContent = String(days).padStart(2, "0");
     }
 
-    const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-    );
+    if (hoursElement) {
+        hoursElement.textContent = String(hours).padStart(2, "0");
+    }
 
-    const hours = Math.floor(
-        (distance / (1000 * 60 * 60)) % 24
-    );
+    if (minutesElement) {
+        minutesElement.textContent = String(minutes).padStart(2, "0");
+    }
 
-    const minutes = Math.floor(
-        (distance / (1000 * 60)) % 60
-    );
-
-    const seconds = Math.floor(
-        (distance / 1000) % 60
-    );
-
-    daysElement.textContent = String(days).padStart(2, "0");
-
-    hoursElement.textContent = String(hours).padStart(2, "0");
-
-    minutesElement.textContent = String(minutes).padStart(2, "0");
-
-    secondsElement.textContent = String(seconds).padStart(2, "0");
+    if (secondsElement) {
+        secondsElement.textContent = String(seconds).padStart(2, "0");
+    }
 }
 
 
-// Run immediately whenever website opens.
+// =================================
+// UNLOCK WEBSITE AT MIDNIGHT
+// =================================
+
+function unlockWebsite() {
+
+    if (unlocked) return;
+
+    unlocked = true;
+
+    const countdownCard = document.getElementById("countdownCard");
+    const countdown = document.getElementById("countdown");
+    const unlockNote = document.getElementById("unlockNote");
+
+    if (countdownCard) {
+        countdownCard.classList.add("countdown-unlocked");
+    }
+
+    // Keep countdown visible even after midnight
+    if (countdown) {
+        countdown.innerHTML = `
+            <div class="midnight-unlocked">
+                ✨ IT'S TIME ✨
+            </div>
+            <div class="countdown-finished">
+                00 : 00 : 00 : 00
+            </div>
+        `;
+    }
+
+    if (unlockNote) {
+        unlockNote.textContent =
+            "A new chapter has begun. Happy New Year 2027! ❤️";
+    }
+
+    if (openButton) {
+        openButton.disabled = false;
+        openButton.textContent = "Open Your Surprise ❤️";
+    }
+
+    // Automatically open the surprise at midnight
+    startSurprise(true);
+}
+
+
+// =================================
+// COUNTDOWN INITIALIZATION
+// =================================
 
 updateCountdown();
 
-// Update every second.
+const countdownTimer = setInterval(() => {
 
-setInterval(updateCountdown, 1000);
+    if (Date.now() >= newYearDate) {
+
+        clearInterval(countdownTimer);
+        unlockWebsite();
+
+    } else {
+
+        updateCountdown();
+
+    }
+
+}, 250);
 
 
 // =================================
 // OPEN THE SURPRISE
 // =================================
 
-let surpriseStarted = false;
+function startSurprise(autoOpened = false) {
 
-function startSurprise() {
+    // IMPORTANT:
+    // Do not allow surprise to open before midnight.
 
+    if (Date.now() < newYearDate) {
+
+        const unlockNote = document.getElementById("unlockNote");
+
+        if (unlockNote) {
+            unlockNote.textContent =
+                "Thoda sa intezaar karo... ❤️ Something special is waiting for you!";
+        }
+
+        return;
+    }
+
+    // Prevent duplicate opening
     if (surpriseStarted) return;
 
     surpriseStarted = true;
+    unlocked = true;
 
-    document.getElementById("opening").style.display = "none";
+    const opening = document.getElementById("opening");
+    const mainContent = document.getElementById("mainContent");
 
-    const main = document.getElementById("mainContent");
+    if (opening) {
+        opening.style.display = "none";
+    }
 
-    main.classList.remove("hidden");
+    if (mainContent) {
+        mainContent.classList.remove("hidden");
+    }
 
     window.scrollTo({
         top: 0,
@@ -129,17 +205,17 @@ function startSurprise() {
 // FLOATING HEARTS
 // =================================
 
-let heartsStarted = false;
+let heartsTimer = null;
 
 function createHearts() {
 
-    if (heartsStarted) return;
-
-    heartsStarted = true;
+    if (heartsTimer) return;
 
     const container = document.getElementById("hearts");
 
-    setInterval(() => {
+    if (!container) return;
+
+    heartsTimer = setInterval(() => {
 
         const heart = document.createElement("span");
 
@@ -147,9 +223,8 @@ function createHearts() {
 
         const symbols = ["♡", "♥", "❤", "✨"];
 
-        heart.innerHTML = symbols[
-            Math.floor(Math.random() * symbols.length)
-        ];
+        heart.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
 
         heart.style.left = Math.random() * 100 + "%";
 
@@ -221,6 +296,10 @@ function typeLetter() {
 
     const target = document.getElementById("typedMessage");
 
+    if (!target) return;
+
+    target.textContent = "";
+
     let index = 0;
 
     function type() {
@@ -231,12 +310,11 @@ function typeLetter() {
 
             index++;
 
-            let delay = message.charAt(index - 1) === "\n" ? 250 : 25;
+            const delay =
+                message.charAt(index - 1) === "\n" ? 250 : 25;
 
             setTimeout(type, delay);
-
         }
-
     }
 
     type();
@@ -244,88 +322,104 @@ function typeLetter() {
 
 
 // =================================
-// SECOND CHANCE - YES
-// =================================
-
-function answerYes() {
-
-    const response = document.getElementById("answerResponse");
-
-    response.style.display = "block";
-
-    response.innerHTML =
-        "You just made my New Year even more special. ❤️<br><br>" +
-        "Thank you for giving us another chance. " +
-        "I promise to value it, respect you and make every moment count. 🥹❤️";
-
-    response.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-
-    createCelebrationHearts();
-}
-
-
-// =================================
-// SECOND CHANCE - NO
+// FINAL YES / NO
 // =================================
 
 function answerNo() {
 
-    const response = document.getElementById("answerResponse");
+    const feedback = document.getElementById("answerFeedback");
 
-    response.style.display = "block";
+    if (feedback) {
+        feedback.textContent =
+            "There is only YES. ❤️ There is no NO for me. 🥹";
+    }
+}
 
-    response.innerHTML =
-        "There is only YES. ❤️<br>" +
-        "There is no NO for me. 🥹";
 
-    response.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+function answerYes() {
 
+    const feedback = document.getElementById("answerFeedback");
+    const questionCard = document.getElementById("questionCard");
+
+    if (feedback) {
+        feedback.textContent =
+            "You just made my New Year even more special. ❤️ Thank you for giving us another chance. I promise to value it, respect you and make every moment count. 🥹❤️";
+    }
+
+    if (questionCard) {
+        questionCard.classList.add("yes-selected");
+    }
+
+    launchFireworks();
 }
 
 
 // =================================
-// CELEBRATION HEARTS
+// FIREWORKS ANIMATION
 // =================================
 
-function createCelebrationHearts() {
+function launchFireworks() {
 
-    const container = document.getElementById("hearts");
+    const container = document.getElementById("fireworks");
 
-    for (let i = 0; i < 35; i++) {
+    if (!container) return;
+
+    container.classList.add("fireworks-active");
+
+    const colors = [
+        "#ff75a8",
+        "#f5d58b",
+        "#a78bfa",
+        "#ffffff",
+        "#ffb6d2"
+    ];
+
+    for (let burst = 0; burst < 9; burst++) {
 
         setTimeout(() => {
 
-            const heart = document.createElement("span");
+            const centerX = 10 + Math.random() * 80;
+            const centerY = 10 + Math.random() * 65;
 
-            heart.className = "floating-heart";
+            for (let i = 0; i < 28; i++) {
 
-            heart.innerHTML = ["❤️", "💕", "💗", "✨"][
-                Math.floor(Math.random() * 4)
-            ];
+                const spark = document.createElement("span");
 
-            heart.style.left = Math.random() * 100 + "%";
+                spark.className = "firework-spark";
 
-            heart.style.fontSize =
-                (Math.random() * 25 + 15) + "px";
+                spark.style.left = centerX + "vw";
+                spark.style.top = centerY + "vh";
 
-            heart.style.animationDuration =
-                (Math.random() * 3 + 4) + "s";
+                spark.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
 
-            container.appendChild(heart);
+                const angle = (Math.PI * 2 * i) / 28;
 
-            setTimeout(() => {
-                heart.remove();
-            }, 7000);
+                const distance = 55 + Math.random() * 95;
 
-        }, i * 100);
+                spark.style.setProperty(
+                    "--dx",
+                    Math.cos(angle) * distance + "px"
+                );
 
+                spark.style.setProperty(
+                    "--dy",
+                    Math.sin(angle) * distance + "px"
+                );
+
+                container.appendChild(spark);
+
+                setTimeout(() => {
+                    spark.remove();
+                }, 1500);
+            }
+
+        }, burst * 350);
     }
+
+    setTimeout(() => {
+        container.classList.remove("fireworks-active");
+    }, 5000);
 }
 
 
@@ -338,19 +432,34 @@ function replaySurprise() {
     surpriseStarted = false;
     typingStarted = false;
 
-    document.getElementById("typedMessage").textContent = "";
+    const typedMessage = document.getElementById("typedMessage");
+    const answerFeedback = document.getElementById("answerFeedback");
+    const questionCard = document.getElementById("questionCard");
+    const mainContent = document.getElementById("mainContent");
+    const opening = document.getElementById("opening");
 
-    document.getElementById("answerResponse").style.display = "none";
+    if (typedMessage) {
+        typedMessage.textContent = "";
+    }
 
-    document.getElementById("answerResponse").innerHTML = "";
+    if (answerFeedback) {
+        answerFeedback.textContent = "";
+    }
 
-    document.getElementById("mainContent").classList.add("hidden");
+    if (questionCard) {
+        questionCard.classList.remove("yes-selected");
+    }
 
-    document.getElementById("opening").style.display = "flex";
+    if (mainContent) {
+        mainContent.classList.add("hidden");
+    }
+
+    if (opening) {
+        opening.style.display = "flex";
+    }
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
-
 }
