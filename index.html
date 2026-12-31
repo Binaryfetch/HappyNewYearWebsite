@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kindlu Mindlu ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* NEW YEAR COUNTDOWN */
+
+        .countdown-box {
+            margin: 35px auto 30px;
+            max-width: 480px;
+            padding: 22px 25px;
+            border: 1px solid rgba(255, 190, 220, 0.25);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.045);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 35px rgba(255,117,168,0.08);
+        }
+
+        .countdown-heading {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .countdown-unit {
+            min-width: 65px;
+        }
+
+        .countdown-unit span {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #ffc2d8;
+        }
+
+        .countdown-unit small {
+            font-size: 9px;
+            color: #a99aaf;
+            letter-spacing: 1px;
+        }
+
+        .countdown-colon {
+            color: var(--pink);
+            font-size: 24px;
+            margin-top: -15px;
+        }
+
+        .countdown-note {
+            color: #bdaebe;
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        /* SECOND CHANCE QUESTION */
+
+        .second-chance-box {
+            margin: 55px auto 30px;
+            max-width: 650px;
+            width: 100%;
+            padding: 35px 25px;
+            border: 1px solid rgba(255,117,168,0.3);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.045);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .second-chance-box h3 {
+            font-family: 'Dancing Script', cursive;
+            color: #ffc2d8;
+            font-size: clamp(30px, 5vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .second-chance-box > p {
+            color: #c7bbcc;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .answer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .answer-btn {
+            min-width: 125px;
+            padding: 14px 30px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes-btn {
+            background: linear-gradient(120deg, #bd5687, #8654a9);
+            box-shadow: 0 0 25px rgba(255,117,168,0.2);
+        }
+
+        .no-btn {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-4px) scale(1.04);
+        }
+
+        .answer-response {
+            display: none;
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(255,117,168,0.09);
+            color: #ffd0e1;
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            line-height: 1.7;
+            animation: appear 0.6s ease;
+        }
+
+        @media(max-width: 600px) {
+
+            .countdown-box {
+                padding: 18px 12px;
+                margin-top: 28px;
+            }
+
+            .countdown-timer {
+                gap: 7px;
+            }
+
+            .countdown-unit {
+                min-width: 53px;
+            }
+
+            .countdown-unit span {
+                font-size: 25px;
+            }
+
+            .countdown-colon {
+                font-size: 18px;
+            }
+
+            .second-chance-box {
+                padding: 28px 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- OPENING SCREEN -->
+
+    <section class="opening" id="opening">
+
+        <div class="opening-content">
+
+            <div class="tiny-heart">♡</div>
+
+            <p class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+
+            <h1>Hey, Gaganjot...</h1>
+
+            <p class="opening-text">
+                Saal khatam hone wala hai,<br>
+                but kuch baatein hain jo tumse kehni hain...
+            </p>
+
+            <!-- NEW YEAR COUNTDOWN -->
+
+            <div class="countdown-box">
+
+                <p class="countdown-heading">
+                    COUNTING DOWN TO OUR NEW YEAR ✨
+                </p>
+
+                <div class="countdown-timer">
+
+                    <div class="countdown-unit">
+                        <span id="days">00</span>
+                        <small>DAYS</small>
+                    </div>
+
+                    <div class="countdown-colon">:</div>
+
+                    <div class="countdown-unit">
+                        <span id="hours">00</span>
+                        <small>HOURS</small>
+                    </div>
+
+                    <div class="countdown-colon">:</div>
+
+                    <div class="countdown-unit">
+                        <span id="minutes">00</span>
+                        <small>MINS</small>
+                    </div>
+
+                    <div class="countdown-colon">:</div>
+
+                    <div class="countdown-unit">
+                        <span id="seconds">00</span>
+                        <small>SECS</small>
+                    </div>
+
+                </div>
+
+                <p class="countdown-note" id="countdownNote">
+                    A little more time until a new beginning ❤️
+                </p>
+
+            </div>
+
+            <button class="main-btn" onclick="startSurprise()">
+                Open Your Surprise ❤️
+            </button>
+
+            <p class="small-note">
+                Made with a little love and lots of feelings.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+
+    <main id="mainContent" class="hidden">
+
+        <!-- HERO -->
+
+        <section class="hero section">
+
+            <div class="hero-glow"></div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+                <h1 class="happy-title">
+                    Happy New<br>
+                    <span>Year 2027</span>
+                </h1>
+
+                <div class="hero-heart">♡</div>
+
+                <h2>My Kindlu Mindlu ❤️</h2>
+
+                <p class="hero-message">
+                    Naya saal hai, naye sapne hain,<br>
+                    but meri favourite wish abhi bhi tum hi ho.
+                </p>
+
+                <a href="#letter" class="scroll-btn">
+                    There's something for you ↓
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGE SECTION -->
+
+        <section class="section letter-section" id="letter">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">SOME WORDS FROM MY HEART</p>
+
+                <h2>A Little Something For You</h2>
+
+                <div class="heading-line"></div>
+
+            </div>
+
+            <div class="letter-card">
+
+                <div class="letter-decoration">♡</div>
+
+                <h3>Dear Gaganjot,</h3>
+
+                <div id="typedMessage" class="letter-text"></div>
+
+                <p class="signature">
+                    Always wishing the best for you,<br>
+                    <span>Someone who still cares ❤️</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEMORIES -->
+
+        <section class="section memories-section" id="memories">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+
+                <h2>Some Memories Stay Forever</h2>
+
+                <div class="heading-line"></div>
+
+                <p class="section-subtitle">
+                    Kuch pictures sirf pictures nahi hoti,<br>
+                    unke saath bahut saari feelings judi hoti hain.
+                </p>
+
+            </div>
+
+            <div class="photo-gallery">
+
+                <div class="photo-card photo-one">
+
+                    <div class="photo-frame">
+
+                        <img src="photo1.jpg"
+                             alt="A beautiful memory"
+                             onerror="this.style.display='none'; this.parentElement.classList.add('photo-placeholder');">
+
+                        <span class="placeholder-text">
+                            Our Little Memory ❤️
+                        </span>
+
+                    </div>
+
+                    <p>One of those moments...</p>
+
+                </div>
+
+
+                <div class="photo-card photo-two">
+
+                    <div class="photo-frame">
+
+                        <img src="photo2.jpg"
+                             alt="A special memory"
+                             onerror="this.style.display='none'; this.parentElement.classList.add('photo-placeholder');">
+
+                        <span class="placeholder-text">
+                            A Special Memory ❤️
+                        </span>
+
+                    </div>
+
+                    <p>Something worth remembering.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NICKNAMES -->
+
+        <section class="section nicknames-section">
+
+            <p class="eyebrow">YOU WILL ALWAYS BE SPECIAL</p>
+
+            <h2>And for me, you'll always be...</h2>
+
+            <div class="nickname-container">
+
+                <div class="nickname">Kindlu Mindlu 🧸</div>
+
+                <div class="nickname">My Princess 👑</div>
+
+                <div class="nickname">My Chota Bacha ❤️</div>
+
+            </div>
+
+            <p class="nickname-message">
+                Pata nahi tumhe in names se kitni hasi aati hai,<br>
+                but mujhe tumhe in naam se bulana hamesha achha lagta hai.
+            </p>
+
+        </section>
+
+
+        <!-- FUTURE -->
+
+        <section class="section future-section">
+
+            <div class="future-glow"></div>
+
+            <div class="future-content">
+
+                <p class="eyebrow">A WISH FOR THE FUTURE</p>
+
+                <h2>
+                    Maybe the best<br>
+                    chapters are yet to come...
+                </h2>
+
+                <div class="future-divider">♡</div>
+
+                <p>
+                    Main future ke baare mein bahut kuch nahi jaanta.
+                    Life humein kahan le jayegi, kya hoga,
+                    kaise hoga... nobody knows.
+                </p>
+
+                <p>
+                    But agar kabhi life ne ek beautiful second chance diya,
+                    toh I would love to create something beautiful,
+                    something meaningful, something that lasts.
+                </p>
+
+                <p class="future-highlight">
+                    Maybe someday, ek New Year wish nahi,<br>
+                    balki har saal tumhare saath celebrate karne ki wajah ho. ❤️
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL SURPRISE -->
+
+        <section class="section final-section">
+
+            <div class="final-heart" id="finalHeart">❤️</div>
+
+            <p class="eyebrow">ONE LAST THING</p>
+
+            <h2>
+                Happy New Year,<br>
+                <span>My Princess!</span>
+            </h2>
+
+            <p class="final-message">
+                Khush rehna, muskurate rehna,<br>
+                apna khayal rakhna aur apne saare dreams poore karna.
+            </p>
+
+            <p class="final-special">
+                You deserve all the happiness in this world. ❤️
+            </p>
+
+
+            <!-- SECOND CHANCE QUESTION -->
+
+            <div class="second-chance-box">
+
+                <h3>Can I ask you something? ❤️</h3>
+
+                <p>
+                    After everything, all the memories and everything
+                    we've been through...
+                    <br>
+                    Will you give me a second chance?
+                </p>
+
+                <div class="answer-buttons">
+
+                    <button class="answer-btn yes-btn"
+                            onclick="answerYes()">
+                        YES ❤️
+                    </button>
+
+                    <button class="answer-btn no-btn"
+                            onclick="answerNo()">
+                        NO
+                    </button>
+
+                </div>
+
+                <div class="answer-response" id="answerResponse"></div>
+
+            </div>
+
+
+            <button class="main-btn replay-btn" onclick="replaySurprise()">
+                Relive This Moment ↻
+            </button>
+
+            <footer>
+
+                <p>Made with ❤️ for Gaganjot Kaur</p>
+
+                <span>2027 · A little piece of my heart</span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
