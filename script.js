@@ -30,7 +30,7 @@ for (let i = 0; i < 120; i++) {
 
 // 1 January 2027, 12:00 AM Indian time
 
-const newYearDate = new Date("2027-01-01T00:00:00+05:30").getTime();
+const newYearDate = new Date("2026-01-01T00:00:00+05:30").getTime();
 
 function updateCountdown() {
 
